@@ -1,0 +1,21 @@
+import org.openqa.selenium.chrome.ChromeOptions;
+import java.util.HashMap;
+import java.util.Map;
+
+@BeforeClass
+public void setup() {
+    WebDriverManager.chromedriver().setup();
+    ChromeOptions options = new ChromeOptions();
+    
+    // Solution 1: Allow notifications
+    Map<String, Object> prefs = new HashMap<>();
+    prefs.put("profile.default_content_setting_values.notifications", 1); // 1 = allow
+    options.setExperimentalOption("prefs", prefs);
+
+    // Solution 2: Block notifications (uncomment instead if site works this way)
+    // prefs.put("profile.default_content_setting_values.notifications", 2); // 2 = block
+
+    driver = new ChromeDriver(options);
+    driver.manage().window().maximize();
+    driver.get("https://dev-dash.janitri.in/");
+}

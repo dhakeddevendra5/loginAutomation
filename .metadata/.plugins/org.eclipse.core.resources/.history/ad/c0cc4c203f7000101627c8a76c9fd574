@@ -1,0 +1,80 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.*;
+import org.openqa.selenium.support.ui.*;
+
+import java.time.Duration;
+
+public class LoginPage {
+    private WebDriver driver;
+
+    @FindBy(name = "email") // Update as per actual DOM
+    private WebElement userIdInput;
+
+    @FindBy(name = "password") // Update as per actual DOM
+    private WebElement passwordInput;
+
+    @FindBy(xpath = "//button[normalize-space()='Login']")
+    private WebElement loginButton;
+
+    @FindBy(css = "button[aria-label='Show password']") // Update as per DOM
+    private WebElement passwordToggleIcon;
+
+    @FindBy(css = ".MuiAlert-message")
+    private WebElement errorMessage;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+        // Wait for page field to be visible
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.visibilityOf(userIdInput));
+    }
+
+    public void enterUserId(String userId) {
+        userIdInput.clear();
+        userIdInput.sendKeys(userId);
+    }
+
+    public void enterPassword(String password) {
+        passwordInput.clear();
+        passwordInput.sendKeys(password);
+    }
+
+    public void clickLogin() {
+        loginButton.click();
+    }
+
+    public boolean isLoginButtonEnabled() {
+        return loginButton.isEnabled();
+    }
+
+    public void togglePasswordVisibility() {
+        passwordToggleIcon.click();
+    }
+
+    public String getPasswordInputType() {
+        return passwordInput.getAttribute("type");
+    }
+
+    public String getErrorMessage() {
+        try {
+            return errorMessage.getText();
+        } catch (NoSuchElementException ex) {
+            return "";
+        }
+    }
+
+    public boolean isUserIdPresent() {
+        return userIdInput.isDisplayed();
+    }
+
+    public boolean isPasswordPresent() {
+        return passwordInput.isDisplayed();
+    }
+
+    public boolean isPasswordTogglePresent() {
+        return passwordToggleIcon.isDisplayed();
+    }
+}

@@ -1,0 +1,13 @@
+-------------------------------------------------------------------------------
+Test set: TestSuite
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 1, Errors: 0, Skipped: 9, Time elapsed: 0.866 s <<< FAILURE! - in TestSuite
+setup(tests.LoginPageTest)  Time elapsed: 0.681 s  <<< FAILURE!
+org.openqa.selenium.remote.NoSuchDriverException: 
+Unable to obtain: msedgedriver, error msedgedriver must exist: C:\WebDriver\msedgedriver.exe
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors/driver_location/
+Build info: version: '4.22.0', revision: 'c5f3146703*'
+System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '22.0.1'
+Driver info: driver.version: EdgeDriver
+Caused by: java.lang.IllegalStateException: msedgedriver must exist: C:\WebDriver\msedgedriver.exe
+

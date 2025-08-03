@@ -1,0 +1,70 @@
+package pages;
+
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.*;
+
+public class LoginPage {
+    private WebDriver driver;
+
+    @FindBy(id="userId")
+    private WebElement userIdInput;
+
+    @FindBy(id="password")
+    private WebElement passwordInput;
+
+    @FindBy(xpath="//button[contains(text(), 'Login')]")
+    private WebElement loginButton;
+
+    @FindBy(css=".password-toggle-icon") // Update selector as per actual DOM
+    private WebElement passwordToggleIcon;
+
+    @FindBy(css=".error-message") // Update if the error message uses another selector
+    private WebElement errorMessage;
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+    }
+
+    public void enterUserId(String userId) {
+        userIdInput.clear();
+        userIdInput.sendKeys(userId);
+    }
+
+    public void enterPassword(String password) {
+        passwordInput.clear();
+        passwordInput.sendKeys(password);
+    }
+
+    public void clickLogin() {
+        loginButton.click();
+    }
+
+    public boolean isLoginButtonEnabled() {
+        return loginButton.isEnabled();
+    }
+
+    public void togglePasswordVisibility() {
+        passwordToggleIcon.click();
+    }
+
+    public String getPasswordInputType() {
+        return passwordInput.getAttribute("type");
+    }
+
+    public String getErrorMessage() {
+        return errorMessage.getText();
+    }
+
+    public boolean isUserIdPresent() {
+        return userIdInput.isDisplayed();
+    }
+
+    public boolean isPasswordPresent() {
+        return passwordInput.isDisplayed();
+    }
+
+    public boolean isPasswordTogglePresent() {
+        return passwordToggleIcon.isDisplayed();
+    }
+}
